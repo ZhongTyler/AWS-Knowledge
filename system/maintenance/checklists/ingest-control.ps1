@@ -225,6 +225,7 @@ function Assert-CanonicalClippingItems {
         }
         $full = Get-FullPathInsideProject -Path $normalized -MustExist
         $file = Get-Item -LiteralPath $full
+        Assert-SourceQuerySafe $file.FullName
         if ($file.Length -eq 0) { throw "$Context clipping file is empty: $normalized" }
         $head = @(Get-Content -Encoding UTF8 -LiteralPath $full -TotalCount 20) -join "`n"
         if ($head -match '(?m)^capture_status:\s*missing\s*$') { throw "$Context clipping source needs recovery: $normalized" }
@@ -233,6 +234,7 @@ function Assert-CanonicalClippingItems {
 
 function Assert-RawArtifactClippings {
     param([string]$Path)
+    Assert-SourceQuerySafe $Path
     $head = @(Get-Content -Encoding UTF8 -LiteralPath $Path -TotalCount 80) -join "`n"
     $frontmatter = [regex]::Match($head, '(?ms)\A---\s*\r?\n(?<body>.*?)\r?\n---')
     if (-not $frontmatter.Success) { return }
@@ -2731,6 +2733,7 @@ try {
         if ($ArtifactKind -eq 'input' -and $relative.StartsWith('Clippings/', [StringComparison]::OrdinalIgnoreCase) -and -not (Test-CanonicalClippingPath -Path $relative)) {
             throw "Input artifact clipping path must use Clippings/YYYYMMDD-*.md: $relative"
         }
+        if ($ArtifactKind -eq 'input' -and $relative.StartsWith('Clippings/', [StringComparison]::OrdinalIgnoreCase)) { Assert-SourceQuerySafe $full }
         if ($ArtifactKind -eq 'raw') {
             Assert-RawArtifactClippings -Path $full
             Assert-NoRawSourceIdentityCollision -CandidatePath $full

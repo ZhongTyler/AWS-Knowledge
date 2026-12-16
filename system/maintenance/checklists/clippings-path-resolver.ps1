@@ -1,3 +1,11 @@
+# Mirror collaboration/git_health.py SOURCE_QUERY only for new admissions.
+function Assert-SourceQuerySafe {
+    param([Parameter(Mandatory = $true)][string]$SourceFile)
+    if ([IO.File]::ReadAllText($SourceFile) -imatch 'https?://mp[.]weixin[.]qq[.]com/[^\s<>"]*(?:[?&]|&amp;)(?:pass_ticket|exportkey|abtest_cookie|sessionid|ranksessionid|imatabkey|session_us|poc_token)=[^&\s<>"]') {
+        throw 'source_query_rejected'
+    }
+}
+
 function Compare-SourceBytes {
     param(
         [Parameter(Mandatory = $true)][AllowEmptyCollection()][byte[]]$Bytes,

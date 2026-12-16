@@ -1,3 +1,4 @@
+import {checkedSource} from './source-query-guard.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -27,6 +28,7 @@ export function syncRegistration(root,run,semantic,registration={rows:[]}) {
     const supplied=registration.rows.filter(r=>r.raw===raw.path);
     if(supplied.length!==1){errors.push({raw:raw.path,fields:['category','source','keywords','summary','unconsumed']});continue;}
     const r=supplied[0];
+    checkedSource(JSON.stringify(r));
     if(!['设计理论与方法论','游戏分析与拆解'].includes(r.category)||['source','keywords','summary','unconsumed'].some(k=>typeof r[k]!=='string'||!r[k].trim()||/[|\r\n]/.test(r[k])))throw Error('Invalid controller registration fields: '+raw.path);
     const escaped=r.category.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
     const section=new RegExp('(^### '+escaped+'\\r?\\n[\\s\\S]*?)(?=^### |$(?![\\s\\S]))','m');

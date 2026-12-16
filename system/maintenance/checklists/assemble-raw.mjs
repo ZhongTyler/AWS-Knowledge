@@ -1,3 +1,4 @@
+import {checkedSource} from './source-query-guard.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -16,6 +17,7 @@ export function prepareWriter(root, runPath) {
     const body=safe(root,fs.existsSync(stem+'.md')?stem+'.md':stem+'.json',false);
     return {source:safe(root,source),body,format:body.endsWith('.json')?'sections_v1':'legacy_markdown'};
   });
+  for(const row of rows) checkedSource(fs.readFileSync(row.source));
   for(const row of rows) {
     fs.mkdirSync(path.dirname(row.body),{recursive:true});
     try { fs.writeFileSync(row.body,JSON.stringify({schema_version:1,title:'',sections:[]},null,2)+'\n',{flag:'wx'}); } catch(e) { if(e.code!=='EEXIST')throw e; safe(root,row.body); }
@@ -48,7 +50,7 @@ export function renderSections(draft) {
 
 export function assembleRaw(root, {header, body, source, output, reuse = false, repairExpectedSha256 = null}) {
   const read=p=>fs.readFileSync(safe(root,p),'utf8');
-  const sourceText=read(source), original=splitRaw(sourceText);
+  const sourceText=checkedSource(read(source)), original=splitRaw(sourceText);
   let frozen=read(header);
   // Older run-local headers may predate the canonical source/date mapping.
   // These fields come only from the clipping itself, never from the writer.
@@ -71,7 +73,7 @@ export function assembleRaw(root, {header, body, source, output, reuse = false, 
   for(const [key,value] of Object.entries(original.fields)) {
     if(parsed.fields[key]?.trimEnd()!==value.trimEnd()) throw Error('Source metadata changed: '+key);
   }
-  const combined=frozen.replace(/^\uFEFF/,'')+prose;
+  const combined=checkedSource(frozen.replace(/^\uFEFF/,'')+prose);
   if(splitRaw(combined).body!==parsed.body+prose) throw Error('Header requires a final newline');
   metadataPreflight(root,combined);
   const destination=safe(root,output,false);

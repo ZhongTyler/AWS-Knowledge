@@ -1,8 +1,9 @@
 # Knowledge
 
-<!-- release:2.1.2 -->
+[2.2.0 · Release and recovery](docs/releases/2.2.0.md)
+
+<!-- release:2.2.0 -->
 Fixes three Wiki guide links to the current link-standard headings. Link policy and Query/Ingest behavior remain unchanged; a native navigation regression rejects broken incoming anchors.
-[Release and recovery](docs/releases/2.1.2.md)
 
 [简体中文](README.md)
 

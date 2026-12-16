@@ -1,8 +1,9 @@
 <!-- knowledge-identity:display-name -->
 
-<!-- release:2.1.2 -->
+[2.2.0 · 拦截含会话参数的来源](docs/releases/2.2.0.md)
+
+<!-- release:2.2.0 -->
 修复 Wiki 使用说明中三处链接规则章节跳转，保持链接政策与查询/消化流程；新增真实入站锚点及断锚拒绝回归。
-[Release and recovery](docs/releases/2.1.2.md)
 
 
 [English](README.en.md)

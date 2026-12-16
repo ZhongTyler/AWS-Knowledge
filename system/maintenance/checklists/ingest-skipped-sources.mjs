@@ -1,3 +1,4 @@
+import {checkedSource} from './source-query-guard.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {safe} from './raw-quality.mjs';
@@ -40,7 +41,7 @@ export function syncSkippedSources(root,run,sources){
       if(prior.length!==1||prior[0]!==row)throw Error('Skipped source already recorded with different evidence; reconcile its historical score: '+item.source);
       continue;
     }
-    additions.push(row);
+    additions.push(checkedSource(row));
   }
   if(!additions.length)return {status:'reused',added:0,path:register};
   const after=current.trimEnd()+'\n\n'+additions.join('\n')+'\n';

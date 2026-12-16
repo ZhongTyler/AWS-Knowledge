@@ -1,3 +1,4 @@
+import {checkedSource} from './source-query-guard.mjs';
 import {afterReviewedCommit} from '../../query/retrieval-maintenance.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -51,7 +52,7 @@ export function advance(root,args){
   };
   const local=p=>{const f=safe(root,p,false);if(!f.startsWith(safe(root,dir,false)+path.sep))throw Error('Execution slot must be run-local');return p;};
   const track=p=>saveState(s=>{s.outputs??=[];if(!s.outputs.includes(p))s.outputs.push(p);});
-  const put=(p,value)=>{writeJson(root,local(p),value);track(p);return p;};
+  const put=(p,value)=>{checkedSource(JSON.stringify(value));writeJson(root,local(p),value);track(p);return p;};
   function slot(id,inputs,payload,instruction,type='needs_review'){
     const identity=inputIdentity(root,inputs),file=`${dir}/work/${id}-${identity.slice(0,16)}.json`;
     if(!exists(file))put(file,{state:'pending',payload});
@@ -220,6 +221,7 @@ export function advance(root,args){
           const answer=streamlined(run)?{value:state.advance?.scored_sources}:slot('source-decisions',[...run.items,run.packages.scoring.path],payload,'Confirm ingested/skipped, exact existing domains and one registration description per source. For every skipped source provide its publisher/source and concrete skip_reason based on scoring. Preserve source metadata. This does not approve Raw content.','needs_decision');if(answer.wait)return answer.wait;
           if(!Array.isArray(answer.value))throw Error('Bound scoring/source decision missing; do not invent a replacement');
           if(answer.value.length!==run.items.length||run.items.some(p=>answer.value.filter(r=>r.source===p).length!==1))throw Error('Source decisions must cover exact inputs once');
+          checkedSource(JSON.stringify(answer.value));
           const sources=answer.value.map((r,i)=>{
             if(!['ingested','skipped'].includes(r.disposition))throw Error('Explicit ingested/skipped source decision required');
             const n=String(run.items.indexOf(r.source)+1).padStart(2,'0'),output='raw-sources/'+r.raw_name,header=`${dir}/raw-headers/${n}.md`,manifest=`${dir}/source-manifests/${n}.json`;
@@ -229,7 +231,7 @@ export function advance(root,args){
               if(exists(output))throw Error('Raw output already exists; resolve source identity before dispatch: '+output);
               if(!r.domains?.length)throw Error('Exact domain choices required');
               for(const d of r.domains)if(typeof d!=='string'||!exists(`domains/${d}.md`)||d==='README')throw Error('Unknown domain before writing: '+d);
-              const original=splitRaw(fs.readFileSync(safe(root,r.source),'utf8'));
+              const original=splitRaw(checkedSource(fs.readFileSync(safe(root,r.source),'utf8')));
               const fields=Object.values(original.fields);if(!original.fields.domains)fields.push('domains: '+JSON.stringify(r.domains));
               if(!original.fields.source_url){
                 if(!original.fields.source)throw Error('Source URL is absent from clipping: '+r.source);

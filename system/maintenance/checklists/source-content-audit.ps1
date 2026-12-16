@@ -360,6 +360,7 @@ try {
         $sourceHead = @(Get-Content -Encoding UTF8 -LiteralPath $sourceFull -TotalCount 20) -join "`n"
         if ($sourceHead -match '(?m)^capture_status:\s*missing\s*$') { throw "New source manifest clipping needs source recovery: $requestedSource" }
       }
+      Assert-SourceQuerySafe $sourceFull
       $sourceUnits = @(Get-SourceUnits -Path $sourceFull)
       $sourceKey = ('S{0:D2}' -f ($sourceIndex + 1))
       foreach ($unit in $sourceUnits) {

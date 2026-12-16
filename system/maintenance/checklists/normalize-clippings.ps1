@@ -39,6 +39,11 @@ function Get-Candidates {
             Get-Item -LiteralPath $full
         })
     }
+    foreach ($item in $files) {
+        if ($Path -or -not (Test-CanonicalClippingPath -Path (Get-RelativePath $item.FullName))) {
+            Assert-SourceQuerySafe $item.FullName
+        }
+    }
     return @($files | Where-Object { -not (Test-CanonicalClippingPath -Path (Get-RelativePath $_.FullName)) } | Sort-Object Name)
 }
 
@@ -78,6 +83,8 @@ foreach ($plan in $plans) {
 foreach ($plan in $plans) {
     $oldFull = Join-Path $projectRoot ([string]$plan.old_path)
     $newFull = Join-Path $projectRoot ([string]$plan.new_path)
+    Assert-SourceQuerySafe $oldFull
+    if ((Get-FileHash -Algorithm SHA256 -LiteralPath $oldFull).Hash -ne $plan.sha256) { throw 'clipping_changed_before_move' }
     Move-Item -LiteralPath $oldFull -Destination $newFull
     if ((Get-FileHash -Algorithm SHA256 -LiteralPath $newFull).Hash.ToLowerInvariant() -ne [string]$plan.sha256) {
         throw "Clipping hash changed during normalization: $($plan.new_path)"

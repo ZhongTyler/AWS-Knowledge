@@ -25,9 +25,11 @@ function Get-TitleKey {
     return ([regex]::Replace($Value.Trim().ToLowerInvariant(), '[\p{P}\p{Z}\p{Cf}\p{S}]', ''))
 }
 
+. (Join-Path $PSScriptRoot 'clippings-path-resolver.ps1')
 function Assert-UsableClipping {
     param([string]$Path)
     $file = Get-Item -LiteralPath $Path
+    Assert-SourceQuerySafe $file.FullName
     if ($file.Length -eq 0) { throw "Clippings batch item is empty: $($file.Name)" }
     $head = @(Get-Content -Encoding UTF8 -LiteralPath $Path -TotalCount 20) -join "`n"
     if ($head -match '(?m)^capture_status:\s*missing\s*$') { throw "Clippings batch item needs source recovery: $($file.Name)" }
