@@ -7,10 +7,10 @@
     "AGENTS.md": "88c55363f3164c927e6cbb94a848bb4dab720627d17a10e4f1250399a76e54fa",
     "COMMAND_MANUAL.md": "82055a525560c8a24d027ce20d3ff3a8678dae1f3e6bd05cdb825ac5320ca0ec",
     "Clippings/README.md": "2c4d9027f0102892ce45e0c0ee4594c4c0bf00cbaa89f3eb0db8540a12297478",
-    "LICENSE": "833d6fe27647cc75fef801dbe3a192ef4230447d878a69bfce70b80f7e9f518a",
+    "LICENSE": "29c36e08f52518c71aaf7d258c7223e173f9d3de02eda79bf22b0c0b6678ae36",
     "NOW.md": "c8823065c4b83ffbb505798f5f83d1f04512e9fb613188d6883e3d226ba23d61",
-    "README.en.md": "08789df5e037fe4e02aa79a009965565b89e61ec71035d7a94ea26a742631afc",
-    "README.md": "f54b675cc52a1dce8140bcda7fa8330d4fcb6892b4a69b389ce666a6c89bfb8e",
+    "README.en.md": "239001d36d0d255356dc804ca932cc26af2ada2442e03b15e6e40d27b87a8f09",
+    "README.md": "c8e0a469a5253dab57694478614cc979d9e55a72d2ae00a0f2edb33dec742d6b",
     "_release.json": "854e6be8342c495030f67e6dbe4618089d0d1b58c1df5b23b9714a09fbb2dda7",
     "docs/current-workflow.md": "8e1357753471a3bd4ea9a28f5a2c319dd8b3576d83e9d20186b7b81867d5975e",
     "docs/module-cooperation.md": "38114c0f6df5af8ba6343d282b0cbe26d4993b9949ca81804e2c86fe4f44d185",
@@ -25,7 +25,7 @@
     "domains/domain.template.md": "209462a85148dc05573aab91181ae7a002d63e0b20867688a90c4e64cf173fca",
     "groups/README.md": "e42e5b6c4433e4e3bec384ab522fa55a9ae3fe248e406447489287a939209949",
     "groups/group.template.md": "cee8da72c39225543c77d16dbf5bd262b6293a2bb1c1c5eb15ab69c6af1ccf22",
-    "module.json": "d71ddb5c6ad61c19d25ce87f9cd0d076a9b469fbf964f25311d0d0e1b38d047a",
+    "module.json": "c56383a9c2946610d252d235ca9ba3c065cab2964a83c4f0aa387d4852e99051",
     "raw-sources/README.md": "7ee03206db7677eb478754a38869fc7744135642222fc0298b682a31e7a0c703",
     "raw-sources/raw-source.template.md": "a8a07cabb01a321bc3ba9e5f35b8271592a08004c198344338e9147ec48ab6c1",
     "research-reports/README.md": "ce7d604f20b7c032311622988084360ef1ee8721acc7724c988c8853499b0eb5",
@@ -260,5 +260,5 @@
   },
   "id": "knowledge",
   "schema_version": 1,
-  "version": "2.2.0"
+  "version": "2.2.1"
 }
